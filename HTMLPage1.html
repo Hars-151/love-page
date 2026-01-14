@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>بحبك ❤️</title>
+
+<style>
+:root{
+    --red:#e84393;
+    --glass:rgba(255,255,255,0.22);
+}
+
+*{box-sizing:border-box}
+
+body,html{
+    margin:0;
+    height:100%;
+    font-family:'Amiri',Tahoma;
+    background:linear-gradient(180deg,#ff9a9e,#f6416c);
+    color:#fff;
+    overflow:hidden;
+}
+
+/* القفل */
+#lock{
+    position:fixed;
+    inset:0;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    text-align:center;
+    z-index:9999;
+}
+
+.note{
+    background:#fff5f6;
+    color:#c0392b;
+    padding:18px;
+    border-radius:16px;
+    margin-bottom:25px;
+    line-height:1.7;
+}
+
+#lock input{
+    width:90%;
+    max-width:320px;
+    padding:15px;
+    border-radius:30px;
+    border:2px solid var(--red);
+    font-size:18px;
+    text-align:center;
+}
+
+#lock button{
+    margin-top:15px;
+    padding:14px 50px;
+    border:none;
+    border-radius:30px;
+    background:var(--red);
+    color:#fff;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* الصفحات */
+.page{
+    position:absolute;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.page.active{display:flex}
+
+/* الكارت */
+.card{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    padding:28px 22px;
+    border-radius:26px;
+    max-width:420px;
+    text-align:center;
+    box-shadow:0 18px 45px rgba(0,0,0,.3);
+}
+
+.big-love{
+    font-size:3.2rem;
+    line-height:1.4;
+    font-weight:bold;
+    text-shadow:3px 3px 10px rgba(0,0,0,.35);
+}
+
+/* شعر */
+.poem{
+    font-size:1.4rem;
+    line-height:1.9;
+    margin:16px 0;
+}
+
+/* أزرار */
+.controls{
+    margin-top:25px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.btn{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    font-size:17px;
+    font-weight:bold;
+}
+
+.next{background:#fff;color:#e84393}
+.back{background:rgba(255,255,255,.25);color:#fff}
+
+/* قلوب */
+.heart{
+    position:absolute;
+    bottom:-40px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="audio" loop>
+<source src="https://files.catbox.moe/zk9e0t.mp3" type="audio/mpeg">
+</audio>
+
+<!-- القفل -->
+<div id="lock">
+    <div class="note">
+        يمكن الدنيا لخبطتنا…  
+        بس قلبي عمره ما لخبّط اختيارك.
+    </div>
+    <h3 style="color:#e84393">اكتبي السر ❤️</h3>
+    <input type="password" id="pass">
+    <button onclick="unlock()">فتح</button>
+    <p id="err" style="display:none;color:red;margin-top:10px">
+        كلمة السر غلط
+    </p>
+</div>
+
+<!-- صفحة 1 -->
+<div class="page" id="p1">
+    <div>
+        <div class="big-love">
+            بحبك  
+            <br>
+            يا نوري عيني ❤️
+        </div>
+        <div class="controls">
+            <button class="btn next" onclick="go(2)">التالي</button>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة 2 -->
+<div class="page" id="p2">
+    <div class="card">
+        <p class="poem">
+            من أول مرة شوفتك  
+            وأنا حسيت إن قلبي  
+            لقى مكانه الصح.
+        </p>
+        <p class="poem">
+            مش كل اللي بنحبه  
+            نقدر نعيشه…  
+            بس إنتي حب عايش جوايا.
+        </p>
+        <div class="controls">
+            <button class="btn back" onclick="go(1)">رجوع</button>
+            <button class="btn next" onclick="go(3)">التالي</button>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة 3 -->
+<div class="page" id="p3">
+    <div class="card">
+        <p class="poem">
+            ولو البُعد طول  
+            فده مش نهاية  
+            ده امتحان صبر.
+        </p>
+        <p class="poem">
+            أنا مستنيكِ  
+            مش واقف…  
+            ده واقف وقلبي سابقني.
+        </p>
+        <div class="controls">
+            <button class="btn back" onclick="go(2)">رجوع</button>
+            <button class="btn next" onclick="go(4)">التالي</button>
+        </div>
+    </div>
+</div>
+
+<!-- صفحة 4 -->
+<div class="page" id="p4">
+    <div class="card">
+        <p class="poem">
+            "وانتي نظرة  
+            تخلي العمر كله أمل"
+        </p>
+        <p class="poem">
+            كل مرة أختارك  
+            كأني أول مرة أحب…  
+            وكل مرة أحب أكتر ❤️
+        </p>
+        <div class="controls">
+            <button class="btn back" onclick="go(3)">رجوع</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function unlock(){
+    if(document.getElementById('pass').value==="23/10/2025"){
+        document.getElementById('lock').style.display="none";
+        document.getElementById('p1').classList.add("active");
+        document.getElementById('audio').play();
+        setInterval(heart,350);
+    }else{
+        document.getElementById('err').style.display="block";
+    }
+}
+
+function go(n){
+    document.querySelectorAll('.page')
+    .forEach(p=>p.classList.remove('active'));
+    document.getElementById('p'+n).classList.add('active');
+}
+
+function heart(){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.innerText=['❤️','💖','💕','🌹'][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(Math.random()*22+14)+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+</script>
+
+</body>
+</html>
